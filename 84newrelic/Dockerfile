@@ -105,7 +105,14 @@ RUN echo "[newrelic]" > /usr/local/etc/php/conf.d/newrelic.ini && \
     echo "newrelic.distributed_tracing_enabled = true" >> /usr/local/etc/php/conf.d/newrelic.ini && \
     echo "; Monitoramento de transações" >> /usr/local/etc/php/conf.d/newrelic.ini && \
     echo "newrelic.transaction_tracer.enabled = true" >> /usr/local/etc/php/conf.d/newrelic.ini && \
-    echo "newrelic.transaction_tracer.detail = 1" >> /usr/local/etc/php/conf.d/newrelic.ini
+    echo "newrelic.transaction_tracer.detail = 1" >> /usr/local/etc/php/conf.d/newrelic.ini && \
+    echo "; Application Logging (para ver logs INFO/DEBUG)" >> /usr/local/etc/php/conf.d/newrelic.ini && \
+    echo "newrelic.application_logging.enabled = true" >> /usr/local/etc/php/conf.d/newrelic.ini && \
+    echo "newrelic.application_logging.forwarding.enabled = true" >> /usr/local/etc/php/conf.d/newrelic.ini && \
+    echo "newrelic.application_logging.forwarding.log_level = \"INFO\"" >> /usr/local/etc/php/conf.d/newrelic.ini && \
+    echo "newrelic.application_logging.forwarding.context_data.enabled = true" >> /usr/local/etc/php/conf.d/newrelic.ini && \
+    echo "newrelic.application_logging.metrics.enabled = true" >> /usr/local/etc/php/conf.d/newrelic.ini
+
 
 # ========================================
 # FIM DA INSTALAÇÃO DO NEW RELIC
