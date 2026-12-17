@@ -2,6 +2,24 @@
 
 Dockerfile completo para ambiente de desenvolvimento PHP 8.4 com Apache, extensões essenciais e ferramentas modernas.
 
+## PHP 8.6
+
+A imagem de desenvolvimento PHP 8.6 está em `86/`. Ela inclui Xdebug, SSL autoassinado para desenvolvimento, Composer, AWS CLI/AWS SDK e drivers para MySQL, PostgreSQL, MongoDB e RabbitMQ. Memcached não está instalado.
+
+O Xdebug estável ainda declara suporte até PHP 8.5 e o Redis estável não compila contra a API 8.6; por isso, a imagem fixa uma revisão compatível do Xdebug e usa Redis 6.4.0RC3.
+
+Para subir a aplicação e os serviços de banco/mensageria:
+
+```bash
+docker compose -f 86/docker-compose.yml up --build
+```
+
+- Aplicação: `http://localhost:8086` e `https://localhost:8446` (certificado autoassinado).
+- MongoDB: `mongodb:27017` na rede Compose.
+- RabbitMQ: `rabbitmq:5672`; painel em `http://localhost:15672` (usuário/senha `dev`/`dev-password`).
+- MySQL: `mysql:3306`; PostgreSQL: `postgres:5432`.
+- Xdebug escuta conexões na porta `9003`; use `xdebug.start_with_request=trigger` e o gatilho `XDEBUG_TRIGGER` para iniciar uma sessão.
+
 ## 📋 Índice
 
 - [Características](#-características)
